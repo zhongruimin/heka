@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>圣诞快乐 · 新年快乐</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:start center;background:radial-gradient(circle at 50% 20%,#274b3a,#0d2419 70%);font-family:"PingFang SC","Microsoft YaHei",serif;color:#fff;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110svh) translateX(30px)}}
+.wrap{text-align:center;padding:36px 24px 48px;margin:auto 0;width:min(92vw,430px)}
+.tip{letter-spacing:.35em;font-size:13px;opacity:.85;margin-bottom:18px}
+.env{position:relative;height:340px;cursor:pointer;perspective:900px}
+.body{position:absolute;inset:80px 0 0;background:linear-gradient(145deg,#a51f2d,#74111d);border-radius:14px;box-shadow:0 24px 60px #0008}
+.flap{position:absolute;left:0;right:0;top:80px;height:130px;background:linear-gradient(#c62b3a,#8c1623);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3;border-radius:14px}
+.card{position:absolute;left:18px;right:18px;top:92px;min-height:280px;max-height:calc(100svh - 170px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(#fffaf0,#f7ead0);color:#5b2b1d;border-radius:12px;padding:22px 22px 18px;transition:transform .9s .25s;z-index:2;box-shadow:0 12px 30px #0005}
+.card h1{margin:6px 0 8px;font-size:32px;color:#9c1c28;letter-spacing:.08em}
+.to{font-size:17px;font-weight:700;margin:4px 0}
+.msg{line-height:1.9;font-size:16px;margin:8px 0;white-space:pre-line;word-break:break-word}
+.from{text-align:right;font-size:15px;margin:10px 0 4px}
+.gold{color:#b8860b;letter-spacing:.3em;font-size:12px}
+.polaroid{background:#fff;padding:8px 8px 26px;margin:12px auto 4px;width:min(78%,260px);box-shadow:0 8px 22px #0003;transform:rotate(-2deg)}
+.polaroid img{width:100%;display:block;border-radius:2px}
+.polaroid figcaption{font-size:13px;color:#7a5a44;margin-top:7px;letter-spacing:.15em}
+.seal{position:absolute;left:50%;top:205px;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c66a,#a87912);display:grid;place-items:center;font-size:28px;z-index:4;box-shadow:0 8px 20px #0007;transition:.5s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .card{transform:translateY(-118px)}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+button{margin-top:22px;border:1px solid #e8c66a;background:transparent;color:#ffe9a8;padding:11px 26px;border-radius:999px;font-size:15px;cursor:pointer}
+small{display:block;margin-top:14px;opacity:.7;line-height:1.7}
+.coupon{position:relative;margin:14px auto 6px;width:min(88%,300px);height:86px;border:2px dashed #c9a24d;border-radius:12px;background:#fff8e6;color:#9c1c28;display:grid;place-items:center;padding:10px}
+.coupon b{font-size:17px}.coupon span{font-size:12px;color:#7a5a44}
+#scratch{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;touch-action:none;cursor:pointer}
+.lock{background:#fffaf0;color:#3d2418;border-radius:16px;padding:28px 22px;text-align:center}
+.lock h2{color:#9c1c28;margin:6px 0}.lock p{line-height:1.8;color:#6b4a38}
+.lock input{width:180px;text-align:center;font-size:22px;letter-spacing:.4em;padding:11px;border:1px solid #d8c3a5;border-radius:10px}
+.lock button{background:#9c1c28;color:#fff;border:none}
+.maker{text-align:left;background:#fffaf0;color:#3d2418;border-radius:16px;padding:22px}
+.maker h2{margin:0 0 4px;font-size:20px;color:#9c1c28}
+.maker p{font-size:14px;line-height:1.7;margin:6px 0 14px;color:#6b4a38}
+.maker label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.maker input,.maker textarea,.maker select{width:100%;padding:11px 12px;border:1px solid #d8c3a5;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#3d2418}
+.maker textarea{min-height:84px;resize:vertical;line-height:1.6}
+.maker .row{display:flex;gap:10px}
+.maker button{margin-top:18px;background:#9c1c28;color:#fff;border:none;flex:1;padding:13px 10px}
+.maker button.ghost{background:transparent;color:#9c1c28;border:1px solid #9c1c28}
+#thumb{max-width:160px;border-radius:8px;margin-top:10px;display:none;box-shadow:0 6px 16px #0003}
+#out{margin-top:16px;font-size:13px;word-break:break-all;background:#f3e7cf;border-radius:10px;padding:12px;line-height:1.6;display:none;max-height:130px;overflow:auto}
+#tip2{font-size:13px;color:#9c1c28;margin-top:8px;min-height:18px;line-height:1.7}
+#themeNote{font-size:13px;color:#6b4a38;line-height:1.7;margin-top:8px}
+/* 动画圣诞树主题 */
+.anim{position:relative;text-align:center;font-family:Georgia,"Songti SC","PingFang SC",serif;padding:8px 0 4px}
+.atree{text-align:center}
+.astar{font-size:84px;line-height:1.1;color:#ffe9a8;text-shadow:0 0 30px #ffd76a,0 0 80px #ffb347;animation:apulse 2.2s ease-in-out infinite}
+@keyframes apulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.alights{margin-top:4px;line-height:1.5}
+.adot{display:inline-block;border-radius:50%;margin:0 3px;animation:atw 1.6s ease-in-out infinite}
+@keyframes atw{0%,100%{opacity:.25}50%{opacity:1}}
+.apolaroid{background:#fff;padding:7px 7px 22px;margin:16px auto 2px;width:min(62%,220px);box-shadow:0 8px 22px #0006;transform:rotate(-2deg)}
+.apolaroid img{width:100%;display:block;border-radius:2px}
+.apolaroid figcaption{font-size:12px;color:#7a5a44;margin-top:6px;letter-spacing:.15em}
+.atext{margin-top:20px;color:#f5eedd;animation:afade 2.5s ease both .5s}
+@keyframes afade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.atext h1{font-size:31px;letter-spacing:5px;font-weight:normal;margin:0}
+.atext .asub{margin-top:12px;font-size:16px;letter-spacing:3px;color:#d8cdb4}
+.atext .ato{margin-top:22px;font-size:16px;color:#ffe9a8;letter-spacing:2px}
+.atext .amsg{margin:12px auto 0;max-width:340px;max-height:32svh;overflow-y:auto;-webkit-overflow-scrolling:touch;line-height:1.9;font-size:15px;color:#f0e6d2;white-space:pre-line;word-break:break-word}
+.atext .afrom{margin-top:14px;font-size:14px;color:#ffe9a8;letter-spacing:2px}
+.anim .coupon{margin-top:18px}
+</style></head><body>
+<div class="snow" id="snow"></div>
+<main class="wrap" id="app"></main>
+<script>
+const q=new URLSearchParams(location.search);
+const hash=new URLSearchParams(location.hash.slice(1));
+const snow=document.getElementById('snow');
+for(let i=0;i<70;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDuration=(6+Math.random()*8)+'s';d.style.animationDelay=(-Math.random()*10)+'s';d.style.opacity=.35+Math.random()*.6;snow.appendChild(d)}
+const app=document.getElementById('app');
+const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
+
+/* 音乐盒：铃儿响叮当（公版旋律），拆信时播放，无版权文件 */
+let audioCtx=null,musicOn=false;
+function playMusic(){
+  if(musicOn)return; musicOn=true;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784];
+    const beat=.34; let t=audioCtx.currentTime+.05;
+    notes.forEach((f,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.16,t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t+beat*1.8);
+      o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+beat*1.9);
+      t+=beat*(i%8===7?1.6:1);
+    });
+  }catch(e){}
+}
+
+if(q.get('make')==='1'){
+  document.title='贺卡制作页 · 升级版';
+  app.innerHTML=`<div class="maker">
+    <h2>贺卡制作页 · 升级版</h2>
+    <p>两个主题可选：拆信封版和动画圣诞树版。照片、心愿券刮刮乐、音乐、密码和定时打开，两个主题都能用。照片会自动压小塞进链接里，不用传服务器。</p>
+    <label>主题</label>
+    <select id="theme"><option value="env">拆信封版（点火漆拆信）</option><option value="tree">动画圣诞树版（星星彩灯飘雪）</option></select>
+    <div id="themeNote">拆信封版：买家点火漆拆开贺卡，拆开时响音乐盒。</div>
+    <label>送给谁</label><input id="to" placeholder="比如：小明">
+    <label>祝福语</label><textarea id="msg" placeholder="愿这个冬天，有人陪你看雪。&#10;愿新的一年，所愿皆如愿。"></textarea>
+    <label>落款</label><input id="from" placeholder="比如：阿强">
+    <label>照片（可选，合影最好）</label><input id="photo" type="file" accept="image/*">
+    <img id="thumb" alt="照片预览">
+    <label>心愿券（可选，刮开才看得到）</label><input id="coupon" placeholder="比如：凭此券兑换一顿火锅">
+    <label>打开密码（可选，4 位数字）</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="不填就是不用密码">
+    <label>定时打开（可选）</label><input id="unlock" type="datetime-local">
+    <label>节日</label>
+    <select id="h"><option value="both">圣诞 + 新年</option><option value="xmas">只圣诞</option><option value="newyear">只新年</option></select>
+    <div class="row"><button id="gen">生成链接</button><button id="prev" class="ghost">先预览</button></div>
+    <div id="out"></div><div id="tip2"></div>
+  </div>`;
+  document.getElementById('theme').onchange=e=>{
+    document.getElementById('themeNote').textContent=e.target.value==='tree'
+      ?'动画圣诞树版：打开就是发光星星、彩灯圣诞树和飘雪。照片、心愿券、密码、定时都能带上；音乐要买家点一下按钮才响（浏览器不许自动放声音）。'
+      :'拆信封版：买家点火漆拆开贺卡，拆开时响音乐盒。';
+  };
+  let photoData='';
+  document.getElementById('photo').onchange=e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const img=new Image();
+    img.onload=()=>{
+      /* 链接不能太长：从 640px 往下压，直到整条链接控制在约 45KB 以内 */
+      const tries=[[640,.68],[560,.6],[480,.55],[420,.5],[360,.45]];
+      for(const[max,quality]of tries){
+        const scale=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement('canvas');
+        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        photoData=c.toDataURL('image/jpeg',quality);
+        if(photoData.length<=45000)break;
+      }
+      const th=document.getElementById('thumb');th.src=photoData;th.style.display='block';
+      document.getElementById('tip2').textContent='照片已压好，约 '+Math.round(photoData.length*3/4/1024)+' KB。生成链接时会带上。';
+      URL.revokeObjectURL(img.src);
+    };
+    img.src=URL.createObjectURL(f);
+  };
+  const build=()=>{
+    const to=document.getElementById('to').value.trim();
+    const msg=document.getElementById('msg').value.trim()||'愿这个冬天，有人陪你看雪。\n愿新的一年，所愿皆如愿。';
+    const from=document.getElementById('from').value.trim();
+    const h=document.getElementById('h').value;
+    const coupon=document.getElementById('coupon').value.trim();
+    const pin=document.getElementById('pin').value.trim();
+    const unlock=document.getElementById('unlock').value;
+    const base=location.href.split('?')[0].split('#')[0];
+    const p=new URLSearchParams({to,msg,from,h});
+    if(document.getElementById('theme').value==='tree')p.set('theme','tree');
+    if(coupon)p.set('coupon',coupon);
+    if(pin)p.set('pin',pin);
+    if(unlock)p.set('unlock',unlock);
+    let link=base+'?'+p.toString();
+    if(photoData)link+='#photo='+encodeURIComponent(photoData);
+    return link;
+  };
+  const check=()=>{
+    const tip=document.getElementById('tip2');
+    if(!document.getElementById('to').value.trim()){tip.textContent='还没填送给谁，填了再生成，不然买家看到的是样品称呼。';return false}
+    const pin=document.getElementById('pin').value.trim();
+    if(pin&&!/^\d{4}$/.test(pin)){tip.textContent='密码要填 4 位数字，或者清空不用密码。';return false}
+    return true;
+  };
+  document.getElementById('gen').onclick=async()=>{
+    if(!check())return;
+    const out=document.getElementById('out'),tip=document.getElementById('tip2');
+    const link=build();
+    out.style.display='block';out.textContent=link;
+    const kb=Math.round(link.length/1024);
+    try{await navigator.clipboard.writeText(link);tip.textContent='链接已复制（约 '+kb+' KB），直接粘贴发给买家。'+(link.length>60000?'这条偏长，微信里先自己点开测一次再发。':'');}
+    catch(e){tip.textContent='自动复制没成，长按上面这串链接手动复制。';}
+  };
+  document.getElementById('prev').onclick=()=>{if(check())window.open(build(),'_blank')};
+}else{
+  const demo=!q.has('to')&&!q.has('msg')&&!q.has('from');
+  const to=q.get('to')||'特别的你';
+  const msg=q.get('msg')||'愿这个冬天，有人陪你看雪。\n愿新的一年，所愿皆如愿。';
+  const from=q.get('from')||'';
+  const h=q.get('h')||'both';
+  const coupon=q.get('coupon')||'';
+  const pin=q.get('pin')||'';
+  const unlock=q.get('unlock')||'';
+  const photo=hash.get('photo')||'';
+  const theme=q.get('theme')==='tree'?'tree':'env';
+  const title=h==='newyear'?'新年快乐':'圣诞快乐';
+  const sub=h==='newyear'?'2026 · 新年快乐':'2026 · 圣诞快乐';
+  const tip=h==='newyear'?'HAPPY NEW YEAR':(h==='xmas'?'MERRY CHRISTMAS':'MERRY CHRISTMAS · HAPPY NEW YEAR');
+  document.title=title;
+
+  const initScratch=()=>{
+    const cv=document.getElementById('scratch');
+    if(!cv)return;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='#c9a24d';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#fff8e6';ctx.font='bold 34px sans-serif';ctx.textAlign='center';
+    ctx.fillText('刮一刮，有惊喜',cv.width/2,cv.height/2+12);
+    ctx.globalCompositeOperation='destination-out';
+    let down=false;
+    const pos=ev=>{const r=cv.getBoundingClientRect();const p=ev.touches?ev.touches[0]:ev;return[(p.clientX-r.left)*cv.width/r.width,(p.clientY-r.top)*cv.height/r.height]};
+    const wipe=ev=>{if(!down)return;const[x,y]=pos(ev);ctx.beginPath();ctx.arc(x,y,34,0,7);ctx.fill()};
+    cv.addEventListener('pointerdown',ev=>{down=true;wipe(ev)});
+    cv.addEventListener('pointermove',wipe);
+    window.addEventListener('pointerup',()=>down=false);
+  };
+
+  const showTree=()=>{
+    const head=h==='newyear'?'HAPPY NEW YEAR':'MERRY CHRISTMAS';
+    const asub=h==='newyear'?'新 年 快 乐 · 万 事 顺 遂':(h==='xmas'?'圣 诞 快 乐':'圣 诞 快 乐 · 新 年 平 安');
+    app.innerHTML=`
+    <div class="anim">
+      <div class="atree"><div class="astar">✦</div><div class="alights" id="alights"></div></div>
+      ${photo&&photo.startsWith('data:image/')?`<figure class="apolaroid"><img src="${photo}" alt="照片"><figcaption>✦ 这一年，有你 ✦</figcaption></figure>`:''}
+      <div class="atext"><h1>${head}</h1><p class="asub">${asub}</p>
+      <p class="ato">致 ${esc(to)}</p>
+      <p class="amsg">${esc(msg)}</p>
+      ${coupon?`<div class="coupon"><div><b>${esc(coupon)}</b><br><span>心愿券 · 截图保存有效</span></div><canvas id="scratch" width="600" height="172"></canvas></div>`:''}
+      ${from?`<p class="afrom">—— ${esc(from)}</p>`:''}
+      </div>
+      <button id="musicBtn">点一下，听音乐盒</button>
+      ${demo?'<small>这是样品。正式版会写上收件人的名字、你的祝福和落款，还能加照片和心愿券。</small>':''}
+    </div>`;
+    const colors=['#ffd76a','#ff8a7a','#a8e6c3','#fff3d6','#ffb347'];
+    const L=document.getElementById('alights');
+    for(let r=0;r<9;r++){const row=document.createElement('div');
+      for(let i=0;i<r+2;i++){const d=document.createElement('span');d.className='adot';
+        const s=7+Math.random()*7;d.style.width=d.style.height=s+'px';
+        d.style.background=colors[(r+i)%colors.length];
+        d.style.boxShadow='0 0 12px '+colors[(r+i)%colors.length];
+        d.style.animationDelay=(Math.random()*1.6)+'s';row.appendChild(d);}
+      L.appendChild(row);}
+    const mb=document.getElementById('musicBtn');
+    mb.onclick=()=>{playMusic();mb.textContent='🎵 铃儿响叮当';};
+    initScratch();
+  };
+
+  const showCard=()=>{
+    if(theme==='tree'){showTree();return}
+    app.innerHTML=`
+    <div class="tip">${tip}</div>
+    <div class="env" id="env" role="button" aria-label="点击拆开贺卡">
+      <div class="card"><div class="gold">✦ ✦ ✦</div><h1>${title}</h1>
+      <p class="to">给 ${esc(to)}</p>
+      ${photo&&photo.startsWith('data:image/')?`<figure class="polaroid"><img src="${photo}" alt="照片"><figcaption>✦ 这一年，有你 ✦</figcaption></figure>`:''}
+      <p class="msg">${esc(msg)}</p>
+      ${coupon?`<div class="coupon"><div><b>${esc(coupon)}</b><br><span>心愿券 · 截图保存有效</span></div><canvas id="scratch" width="600" height="172"></canvas></div>`:''}
+      ${from?`<p class="from">—— ${esc(from)}</p>`:''}
+      <div class="gold">${sub}</div></div>
+      <div class="body"></div><div class="flap"></div><div class="seal">🎄</div>
+    </div>
+    <button id="btn">点火漆，拆开贺卡</button>
+    ${demo?'<small>这是样品。正式版会写上收件人的名字、你的祝福和落款，还能加照片和心愿券。</small>':''}`;
+    const e=document.getElementById('env'),b=document.getElementById('btn');
+    const toggle=()=>{
+      const opening=!e.classList.contains('open');
+      e.classList.toggle('open');
+      b.textContent=e.classList.contains('open')?'再合上看看':'点火漆，拆开贺卡';
+      if(opening)playMusic();
+    };
+    e.onclick=ev=>{if(ev.target.id!=='scratch')toggle()};
+    b.onclick=toggle;
+    initScratch();
+  };
+
+  const unlockAt=unlock?new Date(unlock):null;
+  if(unlockAt&&Date.now()<unlockAt.getTime()){
+    const fmt=unlockAt.toLocaleString('zh-CN',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    app.innerHTML=`<div class="lock"><div style="font-size:44px">🎁</div><h2>还没到打开的时候</h2><p>这张贺卡会在 ${esc(fmt)} 打开。<br>先收好，到点再点进来。</p></div>`;
+  }else if(pin){
+    app.innerHTML=`<div class="lock"><div style="font-size:44px">🔒</div><h2>有一张贺卡给你</h2><p>输入 4 位密码打开。<br>密码是送卡的人告诉你的那串数字。</p><input id="pinIn" inputmode="numeric" maxlength="4" placeholder="····"><br><button id="pinBtn">打开贺卡</button><p id="pinTip" style="color:#9c1c28"></p></div>`;
+    const tryPin=()=>{
+      if(document.getElementById('pinIn').value.trim()===pin)showCard();
+      else document.getElementById('pinTip').textContent='密码不对，再想想。';
+    };
+    document.getElementById('pinBtn').onclick=tryPin;
+    document.getElementById('pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
+  }else{
+    showCard();
+  }
+}
+</script></body></html>
