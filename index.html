@@ -130,14 +130,14 @@ if(q.get('make')==='1'){
     const img=new Image();
     img.onload=()=>{
       /* 链接不能太长：从 640px 往下压，直到整条链接控制在约 45KB 以内 */
-      const tries=[[640,.68],[560,.6],[480,.55],[420,.5],[360,.45]];
+      const tries=[[480,.55],[420,.5],[360,.45],[320,.42],[280,.4],[240,.38]];
       for(const[max,quality]of tries){
         const scale=Math.min(1,max/Math.max(img.width,img.height));
         const c=document.createElement('canvas');
         c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
         c.getContext('2d').drawImage(img,0,0,c.width,c.height);
         photoData=c.toDataURL('image/jpeg',quality);
-        if(photoData.length<=45000)break;
+        if(photoData.length<=12000)break;
       }
       const th=document.getElementById('thumb');th.src=photoData;th.style.display='block';
       document.getElementById('tip2').textContent='照片已压好，约 '+Math.round(photoData.length*3/4/1024)+' KB。生成链接时会带上。';
