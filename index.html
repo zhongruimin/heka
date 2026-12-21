@@ -122,6 +122,11 @@ if(q.get('make')==='1'){
       ?'动画圣诞树版：打开就是发光星星、彩灯圣诞树和飘雪。心愿券、密码、定时都能带上；音乐要买家点一下按钮才响（浏览器不许自动放声音）。'
       :'拆信封版：买家点火漆拆开贺卡，拆开时响音乐盒。';
   };
+  /* 链接写成人话：中文直接显示，不编码成百分号乱码。
+     会弄断链接的字符换成全角样子，换行换成分隔符，打开时再还原。 */
+  const clean=v=>v.replace(/\s*\n\s*/g,'｜').replace(/&/g,'＆').replace(/#/g,'＃')
+    .replace(/\?/g,'？').replace(/=/g,'＝').replace(/%/g,'％').replace(/\+/g,'＋')
+    .replace(/ /g,'·');
   const build=()=>{
     const to=document.getElementById('to').value.trim();
     const msg=document.getElementById('msg').value.trim()||'愿这个冬天，有人陪你看雪。\n愿新的一年，所愿皆如愿。';
@@ -131,13 +136,21 @@ if(q.get('make')==='1'){
     const pin=document.getElementById('pin').value.trim();
     const unlock=document.getElementById('unlock').value;
     const base=location.href.split('?')[0].split('#')[0];
-    const p=new URLSearchParams({to,msg,from,h});
-    if(document.getElementById('theme').value==='tree')p.set('theme','tree');
-    if(coupon)p.set('coupon',coupon);
-    if(pin)p.set('pin',pin);
-    if(unlock)p.set('unlock',unlock);
-    let link=base+'?'+p.toString();
+    const tree=document.getElementById('theme').value==='tree';
+    const fest=h==='newyear'?'新年贺卡':(h==='xmas'?'圣诞贺卡':'圣诞新年贺卡');
+    let link=base+'?'+fest+'&'+(tree?'动画树':'拆信封')
+      +'&给='+clean(to)+'&祝福='+clean(msg);
+    if(from)link+='&落款='+clean(from);
+    if(coupon)link+='&心愿券='+clean(coupon);
+    if(pin)link+='&密码='+pin;
+    if(unlock)link+='&定时='+unlock;
+    link+='&节日='+(h==='newyear'?'只新年':(h==='xmas'?'只圣诞':'圣诞和新年'));
     return link;
+  };
+  const forwardText=()=>{
+    const h=document.getElementById('h').value;
+    const name=h==='newyear'?'新年贺卡':(h==='xmas'?'圣诞贺卡':'圣诞新年贺卡');
+    return '给你做了一张'+name+'，点开看看：'+build();
   };
   const check=()=>{
     const tip=document.getElementById('tip2');
@@ -149,24 +162,25 @@ if(q.get('make')==='1'){
   document.getElementById('gen').onclick=async()=>{
     if(!check())return;
     const out=document.getElementById('out'),tip=document.getElementById('tip2');
-    const link=build();
-    out.style.display='block';out.textContent=link;
-    const kb=Math.round(link.length/1024);
-    try{await navigator.clipboard.writeText(link);tip.textContent='链接已复制（约 '+kb+' KB），直接粘贴发给买家。'+(link.length>60000?'这条偏长，微信里先自己点开测一次再发。':'');}
-    catch(e){tip.textContent='自动复制没成，长按上面这串链接手动复制。';}
+    const text=forwardText();
+    out.style.display='block';out.textContent=text;
+    try{await navigator.clipboard.writeText(text);tip.textContent='整句已复制，直接粘贴发给买家，买家转发给对方就行。';}
+    catch(e){tip.textContent='自动复制没成，长按上面这句手动复制。';}
   };
   document.getElementById('prev').onclick=()=>{if(check())window.open(build(),'_blank')};
 }else{
-  const demo=!q.has('to')&&!q.has('msg')&&!q.has('from');
-  const to=q.get('to')||'特别的你';
-  const msg=q.get('msg')||'愿这个冬天，有人陪你看雪。\n愿新的一年，所愿皆如愿。';
-  const from=q.get('from')||'';
-  const h=q.get('h')||'both';
-  const coupon=q.get('coupon')||'';
-  const pin=q.get('pin')||'';
-  const unlock=q.get('unlock')||'';
+  const restore=v=>(v||'').replace(/｜/g,'\n');
+  const demo=!q.has('to')&&!q.has('msg')&&!q.has('from')&&!q.has('给')&&!q.has('祝福')&&!q.has('落款');
+  const to=restore(q.get('给')||q.get('to'))||'特别的你';
+  const msg=restore(q.get('祝福')||q.get('msg'))||'愿这个冬天，有人陪你看雪。\n愿新的一年，所愿皆如愿。';
+  const from=restore(q.get('落款')||q.get('from'));
+  const fest=q.get('节日')||'';
+  const h=q.get('h')||(fest==='只新年'?'newyear':(fest==='只圣诞'?'xmas':'both'));
+  const coupon=restore(q.get('心愿券')||q.get('coupon'));
+  const pin=q.get('密码')||q.get('pin')||'';
+  const unlock=q.get('定时')||q.get('unlock')||'';
   const photo=hash.get('photo')||'';
-  const theme=q.get('theme')==='tree'?'tree':'env';
+  const theme=(q.has('动画树')||q.get('theme')==='tree')?'tree':'env';
   const title=h==='newyear'?'新年快乐':'圣诞快乐';
   const sub=h==='newyear'?'2026 · 新年快乐':'2026 · 圣诞快乐';
   const tip=h==='newyear'?'HAPPY NEW YEAR':(h==='xmas'?'MERRY CHRISTMAS':'MERRY CHRISTMAS · HAPPY NEW YEAR');
