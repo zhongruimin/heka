@@ -102,15 +102,13 @@ if(q.get('make')==='1'){
   document.title='贺卡制作页 · 升级版';
   app.innerHTML=`<div class="maker">
     <h2>贺卡制作页 · 升级版</h2>
-    <p>两个主题可选：拆信封版和动画圣诞树版。照片、心愿券刮刮乐、音乐、密码和定时打开，两个主题都能用。照片会自动压小塞进链接里，不用传服务器。</p>
+    <p>两个主题可选：拆信封版和动画圣诞树版。心愿券刮刮乐、音乐、密码和定时打开，两个主题都能用。生成的链接很短，微信能发。</p>
     <label>主题</label>
     <select id="theme"><option value="env">拆信封版（点火漆拆信）</option><option value="tree">动画圣诞树版（星星彩灯飘雪）</option></select>
     <div id="themeNote">拆信封版：买家点火漆拆开贺卡，拆开时响音乐盒。</div>
     <label>送给谁</label><input id="to" placeholder="比如：小明">
     <label>祝福语</label><textarea id="msg" placeholder="愿这个冬天，有人陪你看雪。&#10;愿新的一年，所愿皆如愿。"></textarea>
     <label>落款</label><input id="from" placeholder="比如：阿强">
-    <label>照片（可选，合影最好）</label><input id="photo" type="file" accept="image/*">
-    <img id="thumb" alt="照片预览">
     <label>心愿券（可选，刮开才看得到）</label><input id="coupon" placeholder="比如：凭此券兑换一顿火锅">
     <label>打开密码（可选，4 位数字）</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="不填就是不用密码">
     <label>定时打开（可选）</label><input id="unlock" type="datetime-local">
@@ -121,29 +119,8 @@ if(q.get('make')==='1'){
   </div>`;
   document.getElementById('theme').onchange=e=>{
     document.getElementById('themeNote').textContent=e.target.value==='tree'
-      ?'动画圣诞树版：打开就是发光星星、彩灯圣诞树和飘雪。照片、心愿券、密码、定时都能带上；音乐要买家点一下按钮才响（浏览器不许自动放声音）。'
+      ?'动画圣诞树版：打开就是发光星星、彩灯圣诞树和飘雪。心愿券、密码、定时都能带上；音乐要买家点一下按钮才响（浏览器不许自动放声音）。'
       :'拆信封版：买家点火漆拆开贺卡，拆开时响音乐盒。';
-  };
-  let photoData='';
-  document.getElementById('photo').onchange=e=>{
-    const f=e.target.files[0]; if(!f)return;
-    const img=new Image();
-    img.onload=()=>{
-      /* 链接不能太长：从 640px 往下压，直到整条链接控制在约 45KB 以内 */
-      const tries=[[480,.55],[420,.5],[360,.45],[320,.42],[280,.4],[240,.38]];
-      for(const[max,quality]of tries){
-        const scale=Math.min(1,max/Math.max(img.width,img.height));
-        const c=document.createElement('canvas');
-        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-        photoData=c.toDataURL('image/jpeg',quality);
-        if(photoData.length<=12000)break;
-      }
-      const th=document.getElementById('thumb');th.src=photoData;th.style.display='block';
-      document.getElementById('tip2').textContent='照片已压好，约 '+Math.round(photoData.length*3/4/1024)+' KB。生成链接时会带上。';
-      URL.revokeObjectURL(img.src);
-    };
-    img.src=URL.createObjectURL(f);
   };
   const build=()=>{
     const to=document.getElementById('to').value.trim();
@@ -160,7 +137,6 @@ if(q.get('make')==='1'){
     if(pin)p.set('pin',pin);
     if(unlock)p.set('unlock',unlock);
     let link=base+'?'+p.toString();
-    if(photoData)link+='#photo='+encodeURIComponent(photoData);
     return link;
   };
   const check=()=>{
@@ -226,7 +202,7 @@ if(q.get('make')==='1'){
       ${from?`<p class="afrom">—— ${esc(from)}</p>`:''}
       </div>
       <button id="musicBtn">点一下，听音乐盒</button>
-      ${demo?'<small>这是样品。正式版会写上收件人的名字、你的祝福和落款，还能加照片和心愿券。</small>':''}
+      ${demo?'<small>这是样品。正式版会写上收件人的名字、你的祝福和落款，还能加心愿券。</small>':''}
     </div>`;
     const colors=['#ffd76a','#ff8a7a','#a8e6c3','#fff3d6','#ffb347'];
     const L=document.getElementById('alights');
@@ -257,7 +233,7 @@ if(q.get('make')==='1'){
       <div class="body"></div><div class="flap"></div><div class="seal">🎄</div>
     </div>
     <button id="btn">点火漆，拆开贺卡</button>
-    ${demo?'<small>这是样品。正式版会写上收件人的名字、你的祝福和落款，还能加照片和心愿券。</small>':''}`;
+    ${demo?'<small>这是样品。正式版会写上收件人的名字、你的祝福和落款，还能加心愿券。</small>':''}`;
     const e=document.getElementById('env'),b=document.getElementById('btn');
     const toggle=()=>{
       const opening=!e.classList.contains('open');
